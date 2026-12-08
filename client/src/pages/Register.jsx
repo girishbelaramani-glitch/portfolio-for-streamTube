@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 
 export default function Register() {
   const [form, setForm] = useState({ username: "", email: "", password: "" });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -12,21 +13,36 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setLoading(true);
       await api.post("/auth/register", form);
       navigate("/login");
     } catch (err) {
-      setError(err.response?.data?.message || "Something went wrong");
+      setError(err.response?.data?.message || "Could not create the account. Try again in a moment.");
+      setLoading(false);
     }
   };
 
   return (
-    <form className="card" onSubmit={handleSubmit}>
-      <h2>Create account</h2>
-      {error && <p className="error">{error}</p>}
-      <input name="username" placeholder="Username" onChange={handleChange} required />
-      <input name="email" type="email" placeholder="Email" onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password" onChange={handleChange} required />
-      <button type="submit">Register</button>
+    <form className="auth" onSubmit={handleSubmit}>
+      <h1>Create your account</h1>
+      <p className="hint">Upload videos and build your channel.</p>
+      {error && <p className="error-text">{error}</p>}
+      <label className="field">
+        Username
+        <input name="username" autoComplete="username" onChange={handleChange} required />
+      </label>
+      <label className="field">
+        Email
+        <input name="email" type="email" autoComplete="email" onChange={handleChange} required />
+      </label>
+      <label className="field">
+        Password
+        <input name="password" type="password" autoComplete="new-password" onChange={handleChange} required />
+      </label>
+      <button className="btn" type="submit" disabled={loading}>
+        {loading ? "Creating account..." : "Create account"}
+      </button>
+      <p className="hint">Already registered? <Link to="/login">Sign in</Link></p>
     </form>
   );
 }
