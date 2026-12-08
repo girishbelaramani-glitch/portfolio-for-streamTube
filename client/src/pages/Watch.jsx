@@ -32,7 +32,7 @@ export default function Watch() {
         controls
         autoPlay
         className="player"
-        src={`http://localhost:5000/api/videos/stream/${encodeURIComponent(video.videoUrl)}`}
+      src={video.videoUrl}   
       />
       <h2>{video.title}</h2>
       <p>{video.uploader?.username} • {video.views} views</p>

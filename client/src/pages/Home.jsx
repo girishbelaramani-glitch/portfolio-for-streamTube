@@ -17,7 +17,7 @@ export default function Home() {
       {videos.map((v) => (
         <Link to={`/watch/${v._id}`} key={v._id} className="video-card">
           <video
-            src={`http://localhost:5000/api/videos/stream/${v.videoUrl}#t=0.5`}
+            src={`${v.videoUrl}#t=0.5`}
             preload="metadata"
           />
           <h3>{v.title}</h3>
