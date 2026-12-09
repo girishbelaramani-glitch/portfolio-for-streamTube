@@ -1,5 +1,5 @@
-v:root {
-  color-scheme: light ;
+:root {
+  color-scheme: light;
   --bg: #f3f5f8;
   --surface: #ffffff;
   --ink: #151a23;
@@ -14,8 +14,7 @@ v:root {
   --font-display: "Bricolage Grotesque", "Manrope", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
- :root[data-theme="dark"] {
+:root[data-theme="dark"] {
   color-scheme: dark;
   --bg: #0e1116;
   --surface: #161b22;
@@ -28,8 +27,6 @@ v:root {
   --on-accent: #04201c;
   --danger: #ff7b72;
 }
-}
-
 * { box-sizing: border-box; }
 
 body {

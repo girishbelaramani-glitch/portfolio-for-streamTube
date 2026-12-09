@@ -61,7 +61,7 @@ export default function Home() {
         </p>
       )}
       <div className="grid">
-        {shown.map((v) => (
+        {shown.map((v,i) => (
           <VideoCard key={v._id} video={v}  index={i} />
         ))}
       </div>

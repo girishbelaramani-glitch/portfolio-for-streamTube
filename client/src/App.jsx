@@ -1,31 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Upload from "./pages/Upload";
 import Watch from "./pages/Watch";
-import { initial } from "./utils";
-import { useState, useEffect } from "react";
 import Toaster from "./components/Toaster";
+import { initial } from "./utils";
 
-const [theme, setTheme] = useState(
-  () =>
-    localStorage.getItem("theme") ||
-    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-);
-
-useEffect(() => {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("theme", theme);
-}, [theme]);
-
-const logout = () => {
-  localStorage.removeItem("token");
-  localStorage.removeItem("username");
-  navigate("/login");
-  window.location.reload();
-};
 function Logo() {
   return (
     <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
@@ -39,9 +21,20 @@ export default function App() {
   const navigate = useNavigate();
   const username = localStorage.getItem("username");
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState(
+    () =>
+      localStorage.getItem("theme") ||
+      (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
 
   const logout = () => {
-    localStorage.clear();
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
     navigate("/login");
     window.location.reload();
   };
@@ -78,21 +71,21 @@ export default function App() {
 
         <nav className="actions">
           <button
-           className="icon-btn"
-           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-           >
-           <span className={`theme-icon ${theme}`}>
-           <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-           <circle cx="12" cy="12" r="4" />
-           <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-           </svg>
-         <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-           <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-         </svg>
-        </span>
-       </button>
-          
+            className="icon-btn"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+          >
+            <span className={`theme-icon ${theme}`}>
+              <svg className="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+              <svg className="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+              </svg>
+            </span>
+          </button>
+
           {username ? (
             <>
               <Link to="/upload" className="btn">Upload video</Link>
@@ -117,6 +110,7 @@ export default function App() {
           <Route path="/watch/:id" element={<Watch />} />
         </Routes>
       </main>
+
       <Toaster />
     </>
   );
