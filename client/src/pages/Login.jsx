@@ -40,6 +40,7 @@ export default function Login() {
       </label>
       <button className="btn" type="submit" disabled={loading}>
         {loading ? "Signing in..." : "Sign in"}
+        {loading && <span className="spinner" aria-hidden="true" />}
       </button>
       <p className="hint">New here? <Link to="/register">Create an account</Link></p>
     </form>

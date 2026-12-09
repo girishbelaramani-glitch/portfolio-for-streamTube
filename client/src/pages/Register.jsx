@@ -41,6 +41,7 @@ export default function Register() {
       </label>
       <button className="btn" type="submit" disabled={loading}>
         {loading ? "Creating account..." : "Create account"}
+        {loading && <span className="spinner" aria-hidden="true" />}
       </button>
       <p className="hint">Already registered? <Link to="/login">Sign in</Link></p>
     </form>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api";
 import { formatBytes } from "../utils";
-
+import { toast } from "../toast";
 const MAX_MB = 100;
 
 export default function Upload() {
@@ -50,6 +50,7 @@ export default function Upload() {
           if (ev.total) setProgress(Math.round((ev.loaded * 100) / ev.total));
         },
       });
+      toast("Video published");
       navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Upload failed. Check your connection and try again.");
@@ -62,24 +63,25 @@ export default function Upload() {
       <h1>Upload video</h1>
 
       <label
-        className={dragging ? "drop active" : "drop"}
+        className={`${dragging ? "drop active" : "drop"}${file ? " has-file" : ""}`}
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onDrop={(e) => { e.preventDefault(); setDragging(false); pick(e.dataTransfer.files[0]); }}
       >
-        <input type="file" accept="video/*" className="sr-only" onChange={(e) => pick(e.target.files[0])} />
-        {file ? (
-          <>
-            <strong>{file.name}</strong>
-            <span>{formatBytes(file.size)}. Click to choose a different file.</span>
-          </>
-        ) : (
-          <>
-            <strong>Drag a video here, or click to browse</strong>
-            <span>MP4 up to {MAX_MB} MB</span>
-          </>
-        )}
-      </label>
+       <input type="file" accept="video/*" className="sr-only" onChange={(e) => pick(e.target.files[0])} />
+  {file ? (
+    <>
+      <span className="check" aria-hidden="true">✓</span>
+      <strong>{file.name}</strong>
+      <span>{formatBytes(file.size)}. Click to choose a different file.</span>
+    </>
+  ) : (
+    <>
+      <strong>Drag a video here, or click to browse</strong>
+      <span>MP4 up to {MAX_MB} MB</span>
+    </>
+  )}
+</label>
 
       <label className="field">
         Title
@@ -103,6 +105,7 @@ export default function Upload() {
       {error && <p className="error-text">{error}</p>}
 
       <button className="btn" type="submit" disabled={loading}>
+          {loading && <span className="spinner" aria-hidden="true" />}
         {loading ? "Publishing..." : "Publish video"}
       </button>
     </form>

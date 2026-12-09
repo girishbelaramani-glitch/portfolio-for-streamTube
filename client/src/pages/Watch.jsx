@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import api from "../api";
 import VideoCard from "../components/VideoCard";
 import { timeAgo, formatViews, initial } from "../utils";
+import { toast } from "../toast";
 
 export default function Watch() {
   const { id } = useParams();
@@ -29,6 +30,7 @@ export default function Watch() {
     if (!window.confirm("Delete this video? This cannot be undone.")) return;
     try {
       await api.delete(`/videos/${id}`);
+      toast("Video deleted");
       navigate("/");
     } catch (err) {
       alert(err.response?.data?.message || "Delete failed");
